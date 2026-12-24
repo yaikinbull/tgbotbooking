@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!config.py
+!bot/
+!services/
+!database/
+**/__pycache__/

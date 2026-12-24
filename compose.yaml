@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    environment:
+      BOT_SECRETS_DIR: /app/secrets
+    volumes:
+      - calendar:/app/data
+      - ${BOT_SECRETS_DIR:-./secrets}:/app/secrets:ro
+volumes:
+  calendar:

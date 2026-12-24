@@ -1,0 +1,15 @@
+services:
+  bot:
+    build:
+      secrets:
+        - cloud_ca
+    environment:
+      SSL_CERT_FILE: /run/secrets/cloud_ca
+      REQUESTS_CA_BUNDLE: /run/secrets/cloud_ca
+      BOT_TOKEN: ${BOT_TOKEN:-}
+      ADMIN_CHAT_ID: ${ADMIN_CHAT_ID:-}
+    secrets:
+      - cloud_ca
+secrets:
+  cloud_ca:
+    file: ${SSL_CERT_FILE:?Set SSL_CERT_FILE to a trusted CA bundle}
